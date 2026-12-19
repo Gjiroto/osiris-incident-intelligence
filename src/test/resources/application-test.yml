@@ -1,0 +1,12 @@
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://127.0.0.1:1/osiris_test
+    username: ${spring.application.name}
+    password: ""
+    pool:
+      initial-size: 0
+  flyway:
+    enabled: false
+    url: jdbc:postgresql://127.0.0.1:1/osiris_test
+    user: ""
+    password: ""

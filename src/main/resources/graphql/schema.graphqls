@@ -1,0 +1,35 @@
+enum IncidentStatus {
+  PENDING
+  ANALYZING
+  COMPLETED
+  FAILED
+}
+
+type Incident {
+  id: ID!
+  service: String!
+  description: String!
+  status: IncidentStatus!
+  "Instante UTC en formato ISO 8601."
+  createdAt: String!
+  "Instante UTC en formato ISO 8601."
+  updatedAt: String!
+}
+
+input CreateIncidentInput {
+  service: String!
+  description: String!
+}
+
+type Query {
+  incident(id: ID!): Incident
+  incidents(status: IncidentStatus, limit: Int = 20, offset: Int = 0): [Incident!]!
+}
+
+type Mutation {
+  createIncident(input: CreateIncidentInput!): Incident!
+  startIncidentAnalysis(id: ID!): Incident!
+  completeIncidentAnalysis(id: ID!): Incident!
+  failIncidentAnalysis(id: ID!): Incident!
+  retryIncidentAnalysis(id: ID!): Incident!
+}
